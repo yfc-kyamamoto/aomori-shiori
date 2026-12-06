@@ -176,11 +176,11 @@ const card=(x,d,i)=>`<li class="it${x.big?' big':''}" id="${d}-${i}" data-day="$
  <div class="t">${x.t}</div>
  <div class="c">${(x.tag||[]).map(g=>`<span class="tag">${g}</span>`).join('')}
   <h3>${x.h}</h3><p>${x.p}</p>
+  ${x.yt?(v=>`<div class="ytv"><b>▶ 動画で予習${x.ytl?`（${x.ytl}）`:''}</b><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/${v}?playsinline=1&rel=0" title="${x.ytt}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><small>${x.ytt}　<a href="https://youtu.be/${v}">YouTubeで開く</a></small></div>`)(x.yt.split('v=')[1]):''}
+  ${x.lv?V({yt:x.lv,ytt:x.lvt},'● ライブカメラ（今の様子）'):''}
   ${x.or?`<div class="or"><b>新幹線の方</b><p>${x.or}</p><div class="btns"><a class="btn go" href="${R(x.orMap)}">新青森駅へ行く</a><a class="btn" href="https://ekitan.com/timetable/shinkansen/section/101/sf-992/st-2590">新青森→東京の時刻表</a></div></div>`:''}
   <div class="btns">${x.map?`<a class="btn go" href="${R(x.map)}">ここへ行く</a><a class="btn" href="${M(x.map)}">地図</a>`:''}${x.url?`<a class="btn" href="${x.url}">${x.ul}</a>`:''}</div>
   ${(x.tips||[]).map(k=>`<div class="or"><b>${k.h}</b><p>${k.p}</p><div class="btns"><a class="btn go" href="${R(k.q)}">ここへ行く</a>${k.u?`<a class="btn" href="${k.u}">${k.ul}</a>`:''}</div>${V(k)}</div>`).join('')}
-  ${x.yt?(v=>`<div class="ytv"><b>▶ 動画で予習${x.ytl?`（${x.ytl}）`:''}</b><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/${v}?playsinline=1&rel=0" title="${x.ytt}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><small>${x.ytt}　<a href="https://youtu.be/${v}">YouTubeで開く</a></small></div>`)(x.yt.split('v=')[1]):''}
-  ${x.lv?V({yt:x.lv,ytt:x.lvt},'● ライブカメラ（今の様子）'):''}
   ${x.bars?`<div class="bars">${x.bars.map(b=>`<div class="bar"><h4>${b.n}</h4><p>${b.d}</p><div class="btns"><a class="btn go" href="${R(b.q)}">ここへ行く</a>${b.u?`<a class="btn" href="${b.u}">お店の情報</a>`:''}</div>${V(b)}</div>`).join('')}</div>`:''}
  </div></li>`;
 document.getElementById('tl1').innerHTML=d1.map((x,i)=>card(x,'day1',i)).join('');
